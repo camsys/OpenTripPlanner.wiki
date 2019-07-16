@@ -60,7 +60,15 @@ Below is a detail of the fare portion of a Plan call response.  The total fare f
 
 In order to handle transfers, OTP needs to return fares broken out by leg. For instance, if a traveler transfers from subway to a bus, then the transfer is free. The first transit leg of that trip will be $2.75, and the second transit leg of that trip will be $0.  However, if a traveler transfers from subway to an Express Bus that normally costs $6.00, then the transfer is not free.  The first transit leg of that trip will be $2.75 and the second transit leg of that trip will be $3.25 to make up the difference between the subway fare and the Express Bus fare.
 
+```
+<Response> # The full response of the Plan call
+  <plan> # Details related to the itineraries.
+   <itineraries> # A set of itineraries. By default, OTP returns up to three itinerary options for each plan call.
+     <itineraries> # An individual itinerary, it includes the origin, destination, total fare, and the complete set of legs.
+       <legs> # Legs are the building blocks of an itinerary. E.g., if you walk to a bus, take the bus for 10 blocks, and then walk to your destination, then your trip had three legs. 2 walking legs, and 1 transit leg.
+         <legs> # Information about each leg, e.g., start time, end time, origin, destination, fare information if applicable.
+           <fares> Here is where the fares object will be for each leg.  The fares object is identical to the fares object at the itinerary level.
 
+```
 
-http://localhost:8080/
 # OMNY-enabled Stops
