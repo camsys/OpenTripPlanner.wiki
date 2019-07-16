@@ -8,7 +8,7 @@ The current demo server shows fares in the following format.
 ```
 <fare>
     <fare>
-        <***FARETYPE1***>
+        <**FARETYPE1**>
             <currency>
                 <symbol>**CURRENCY SYMBOL (e.g., $)**</symbol>
                 <currency>**STRING (e.g., USD)**</currency>
