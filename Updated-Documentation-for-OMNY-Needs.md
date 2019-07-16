@@ -58,7 +58,7 @@ Below is a detail of the fare portion of a Plan call response.  The total fare f
 ```
 ## Fares within Legs
 
-In order to handle transfers, OTP needs to return fares broken out by leg. For instance, if a traveler transfers from subway to a bus, then the transfer is free. The first transit leg of that trip will be $2.75, and the second transit leg of that trip will be $0.  However, if a traveler transfers from subway to an Express Bus that normally costs $6.00, then the transfer is not free.  The first transit leg of that trip will be $2.75 and the second transit leg of that trip will be $3.25, to make up the difference between the subway fare and the Express Bus fare.
+In order to handle transfers, OTP needs to return fares broken out by leg. For instance, if a traveler transfers from subway to a bus, then the transfer is free. The first transit leg of that trip will be $2.75, and the second transit leg of that trip will be $0.  However, if a traveler transfers from subway to an Express Bus that normally costs $6.00, then the transfer is not free.  The first transit leg of that trip will be $2.75 and the second transit leg of that trip will be $3.25 to make up the difference between the subway fare and the Express Bus fare.
 
 
 
