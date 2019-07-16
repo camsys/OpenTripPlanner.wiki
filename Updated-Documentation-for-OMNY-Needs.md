@@ -73,3 +73,20 @@ In order to handle transfers, OTP needs to return fares broken out by leg. For i
 
 # OMNY-enabled Stops
 
+In order for the UI to know which routes and stations are OMNY-enabled, the OTP plan call and the OTP nearby call need to return if a station and/or route is OMNY-enabled.  This is done using the flag below: 
+
+```
+<regionalFareCardAccepted>false</regionalFareCardAccepted>
+```
+
+This flag will appear 3 different places.
+
+1) In the nearby api call, all upcoming arrivals that are OMNY supported will show under the <times> element for train/bus scheduled to arrive at the station. Here is a sample nearby API call: 
+```
+http://otp-mta-demo.camsys-apps.com/otp/routers/default/nearby?stops=MNR:74&apikey=<your api key>
+```
+
+2) In the Plan call at the leg level.  Each leg of a trip that includes a transit route will include the ```<regionalFareCardAccepted>``` flag.
+
+3) In the upcomingStopTimes flag.  Each transit leg also includes a list of upcoming arrivals.  Each of those stop times will include the ```<regionalFareCardAccepted>``` flag.
+
