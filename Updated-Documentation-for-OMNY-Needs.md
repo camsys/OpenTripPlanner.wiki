@@ -8,10 +8,10 @@ The current demo server shows fares in the following format.
 ```
 <fare>
     <fare>
-        <FARETYPE1>
+        <**FARETYPE1**>
             <currency>
                 <symbol>**CURRENCY SYMBOL (e.g., $)**</symbol>
-                <currency>**S(e.g., USD)**</currency>
+                <currency>**CURRENCY TYPE(e.g., USD)**</currency>
                 <defaultFractionDigits>**Number of Decimals Points for Rounding**</defaultFractionDigits>
                 <currencyCode>**CURRENCY CODE (e.g., USD)**</currencyCode>
             </currency>
