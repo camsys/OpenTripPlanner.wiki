@@ -31,6 +31,7 @@ http://otp-mta-demo.camsys-apps.com/otp/routers/default/plan?fromPlace=40.809651
 ```
 
 ### Sample Response:
+Below is a detail of the fare portion of a Plan call response.  The total fare for each itinerary will be shown at the top level of each itinerary object. 
 ```
 <fare>
     <fare>
