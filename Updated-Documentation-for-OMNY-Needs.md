@@ -8,10 +8,10 @@ The current demo server shows fares in the following format.
 ```
 <fare>
     <fare>
-        <**FARETYPE1**>
+        <FARETYPE1>
             <currency>
                 <symbol>**CURRENCY SYMBOL (e.g., $)**</symbol>
-                <currency>**STRING (e.g., USD)**</currency>
+                <currency>**S(e.g., USD)**</currency>
                 <defaultFractionDigits>**Number of Decimals Points for Rounding**</defaultFractionDigits>
                 <currencyCode>**CURRENCY CODE (e.g., USD)**</currencyCode>
             </currency>
@@ -22,8 +22,15 @@ The current demo server shows fares in the following format.
     </fare>
 </fare>
 ```
+Currently, the demo server returns the regular fare as well as the reduced fare.  The reduced fare is shown as 'special' in the example below.
 
-Example:
+### Sample Call:
+```
+http://otp-mta-demo.camsys-apps.com/otp/routers/default/plan?fromPlace=40.80965166748853%2C-73.9541244506836&toPlace=40.71629785715124%2C-74.00768280029297&time=5%3A22pm&date=07-10-2019&mode=TRANSIT%2CWALK&maxWalkDistance=804.672&arriveBy=false&wheelchair=false&locale=en
+&apikey=<your api key>
+```
+
+### Sample Response:
 ```
 <fare>
     <fare>
@@ -50,9 +57,9 @@ Example:
 ```
 ## Fares within Legs
 
+In order to handle transfers, OTP needs to return fares broken out by leg. For instance, if a traveler transfers from subway to a bus, then the transfer is free. The first transit leg of that trip will be $2.75, and the second transit leg of that trip will be $0.  However, if a traveler transfers from subway to an Express Bus that normally costs $6.00, then the transfer is not free.  The first transit leg of that trip will be $2.75 and the second transit leg of that trip will be $3.25, to make up the difference between the subway fare and the Express Bus fare.
 
-http://otp-mta-demo.camsys-apps.com/otp/routers/default/plan?fromPlace=40.80965166748853%2C-73.9541244506836&toPlace=40.71629785715124%2C-74.00768280029297&time=5%3A22pm&date=07-10-2019&mode=TRANSIT%2CWALK&maxWalkDistance=804.672&arriveBy=false&wheelchair=false&locale=en
-&apikey=z6odKJINMNQww8M1zWfFoTMCUPcfbKnt
+
 
 http://localhost:8080/
 # OMNY-enabled Stops
